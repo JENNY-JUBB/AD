@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ลงทะเบียนโปรแกรมเพื่อความเติบโตร่วมกัน</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&family=Kanit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #003580;
+    --blue-mid: #0057b8;
+    --blue-light: #e8f0fb;
+    --gold: #f5a623;
+    --gold-light: #fff8e6;
+    --green: #00a651;
+    --red: #d0021b;
+    --gray: #f4f6f9;
+    --text: #1a1a2e;
+    --border: #dce3ef;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: linear-gradient(135deg, #e8f0fb 0%, #f4f6f9 50%, #dce9ff 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding: 24px 16px 48px;
+  }
+
+  .wrapper { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+    border-radius: 20px;
+    padding: 32px 28px 24px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,53,128,0.25);
+  }
+  .header::before {
+    content: ''; position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.07); border-radius: 50%;
+  }
+  .header-tag {
+    display: inline-block;
+    background: var(--gold); color: #fff;
+    font-family: 'Kanit', sans-serif; font-size: 11px;
+    font-weight: 700; letter-spacing: 1.5px;
+    padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 14px; text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: 'Kanit', sans-serif; font-size: 26px;
+    font-weight: 800; color: #fff; line-height: 1.3; margin-bottom: 6px;
+  }
+  .header p { color: rgba(255,255,255,0.75); font-size: 14px; font-weight: 300; }
+  .period-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; font-size: 13px; font-weight: 600;
+    padding: 6px 16px; border-radius: 30px; margin-top: 14px;
+  }
+
+  .section-title {
+    font-family: 'Kanit', sans-serif; font-size: 16px;
+    font-weight: 700; color: var(--blue-deep);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::before {
+    content: ''; display: block; width: 4px; height: 20px;
+    background: var(--blue-mid); border-radius: 2px;
+  }
+
+  .prize-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+  .prize-card {
+    border-radius: 16px; padding: 20px; border: 2px solid transparent;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .prize-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .prize-card.small { background: #fff; border-color: var(--border); }
+  .prize-card.big { background: linear-gradient(135deg, #fff8e6, #fff); border-color: var(--gold); }
+  .prize-card.big::after {
+    content: '★'; position: absolute; top: 12px; right: 14px;
+    font-size: 20px; color: var(--gold); opacity: 0.5;
+  }
+  .pack-label {
+    font-family: 'Kanit', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; padding: 3px 12px; border-radius: 20px;
+    display: inline-block; margin-bottom: 12px; text-transform: uppercase;
+  }
+  .small .pack-label { background: var(--blue-light); color: var(--blue-mid); }
+  .big .pack-label { background: var(--gold-light); color: #b37700; }
+  .pack-target { font-size: 13px; color: #666; margin-bottom: 6px; }
+  .pack-target strong { font-family: 'Kanit', sans-serif; font-size: 22px; font-weight: 800; color: var(--blue-deep); display: block; }
+  .pack-target em { font-style: normal; font-size: 12px; }
+  .pack-divider { border: none; border-top: 1px dashed var(--border); margin: 12px 0; }
+  .pack-reward-label { font-size: 11px; font-weight: 600; color: #999; letter-spacing: 0.5px; margin-bottom: 4px; text-transform: uppercase; }
+  .pack-reward-name { font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.4; margin-bottom: 6px; }
+  .pack-reward-price { font-family: 'Kanit', sans-serif; font-size: 18px; font-weight: 800; color: var(--green); }
+
+  .condition-box { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 24px; border: 1px solid var(--border); }
+  .condition-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .condition-list li { display: flex; gap: 10px; font-size: 14px; line-height: 1.6; color: #444; }
+  .cond-num {
+    flex-shrink: 0; width: 24px; height: 24px;
+    background: var(--blue-light); color: var(--blue-mid); border-radius: 50%;
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .highlight { color: var(--red); font-weight: 600; }
+  .highlight-blue { color: var(--blue-mid); font-weight: 600; }
+
+  .form-box {
+    background: #fff; border-radius: 16px; padding: 24px;
+    border: 1px solid var(--border); box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 13px; font-weight: 600; color: #555; }
+  label .req { color: var(--red); margin-left: 2px; }
+  input, select, textarea {
+    font-family: 'Sarabun', sans-serif; font-size: 14px;
+    padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+    color: var(--text); background: var(--gray); outline: none;
+    transition: border-color 0.2s, background 0.2s; width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue-mid); background: #fff; }
+  textarea { resize: none; height: 80px; }
+
+  .pack-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pack-option { display: none; }
+  .pack-option + label {
+    display: block; border: 2px solid var(--border); border-radius: 12px;
+    padding: 14px; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    font-weight: 400; font-size: 13px; color: #555;
+  }
+  .pack-option + label strong {
+    display: block; font-family: 'Kanit', sans-serif; font-size: 15px;
+    font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .pack-option:checked + label { border-color: var(--blue-mid); background: var(--blue-light); color: var(--blue-deep); }
+  .pack-option:checked + label strong { color: var(--blue-deep); }
+
+  .submit-btn {
+    width: 100%; padding: 16px;
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+    color: #fff; border: none; border-radius: 12px;
+    font-family: 'Kanit', sans-serif; font-size: 17px; font-weight: 700;
+    cursor: pointer; margin-top: 18px;
+    transition: opacity 0.2s, transform 0.1s;
+    box-shadow: 0 4px 16px rgba(0,53,128,0.3);
+  }
+  .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* Loading overlay */
+  .loading-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4); z-index: 999;
+    align-items: center; justify-content: center;
+  }
+  .loading-overlay.show { display: flex; }
+  .loading-box {
+    background: #fff; border-radius: 16px; padding: 32px 40px;
+    text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .spinner {
+    width: 48px; height: 48px; border: 4px solid var(--blue-light);
+    border-top-color: var(--blue-mid); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-box p { font-family: 'Kanit', sans-serif; font-size: 15px; color: var(--blue-deep); }
+
+  .success-box { display: none; text-align: center; padding: 40px 20px; animation: fadeIn 0.5s ease; }
+  .success-icon { font-size: 64px; margin-bottom: 16px; }
+  .success-box h2 { font-family: 'Kanit', sans-serif; font-size: 22px; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+  .success-box p { color: #666; font-size: 14px; line-height: 1.7; }
+  .success-detail { background: var(--gray); border-radius: 12px; padding: 16px; margin-top: 20px; text-align: left; font-size: 13px; line-height: 1.8; color: #444; }
+
+  .error-msg {
+    background: #fff0f0; border: 1px solid #ffcccc; color: var(--red);
+    border-radius: 10px; padding: 12px 16px; margin-top: 12px;
+    font-size: 13px; display: none;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .note-text { font-size: 12px; color: #999; margin-top: 12px; text-align: center; line-height: 1.6; }
+
+  @media (max-width: 540px) {
+    .prize-cards, .form-grid, .pack-selector { grid-template-columns: 1fr; }
+    .header h1 { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <p>กำลังบันทึกข้อมูล...</p>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-tag">🏆 โปรแกรมพิเศษ Michelin</div>
+    <h1>โปรแกรมเพื่อความเติบโตร่วมกัน</h1>
+    <p>ลงทะเบียนเพื่อรับสิทธิ์รางวัลพิเศษจากยอด CLT ของคุณ</p>
+    <div class="period-badge"><span>📅</span> ช่วงโปรแกรม: เมษายน – กันยายน</div>
+  </div>
+
+  <!-- PRIZE TABLE -->
+  <div class="section-title">รางวัลที่คุณจะได้รับ</div>
+  <div class="prize-cards">
+    <div class="prize-card small">
+      <div class="pack-label">Pack เล็ก</div>
+      <div class="pack-target">ยอด CLT รวม 6 เดือน<strong>1,200 เส้น</strong><em>(1,200 – 1,999 เส้น)</em></div>
+      <hr class="pack-divider">
+      <div class="pack-reward-label">ของรางวัล AD</div>
+      <div class="pack-reward-name">Samsung Galaxy S25 FE<br>8GB / 256GB</div>
+      <div class="pack-reward-price">24,900 บาท</div>
+    </div>
+    <div class="prize-card big">
+      <div class="pack-label">★ Pack ใหญ่</div>
+      <div class="pack-target">ยอด CLT รวม 6 เดือน<strong>2,000 เส้น</strong><em>(XCD2 = 1,800 + Agilis3 = 200)</em></div>
+      <hr class="pack-divider">
+      <div class="pack-reward-label">ของรางวัล AD</div>
+      <div class="pack-reward-name">Honda Wave ล้อแม็ก<br>Special Edition</div>
+      <div class="pack-reward-price">48,800 บาท</div>
+    </div>
+  </div>
+
+  <!-- CONDITIONS -->
+  <div class="section-title">เงื่อนไขสำคัญ</div>
+  <div class="condition-box">
+    <ul class="condition-list">
+      <li><div class="cond-num">1</div><div><span class="highlight">ต้องลงทะเบียนก่อนเท่านั้น</span> — AD ที่ไม่ลงทะเบียนจะไม่ได้รับรางวัล แม้ยอดจะถึงเป้าก็ตาม</div></li>
+      <li><div class="cond-num">2</div><div>วัดผลจาก <span class="highlight-blue">sell-through ที่ WS</span> โดยใช้ข้อมูลช่วง <strong>เม.ย. – ก.ย.</strong></div></li>
+      <li><div class="cond-num">3</div><div>AD แต่ละรายได้รับ <span class="highlight">1 รางวัลเท่านั้น</span></div></li>
+      <li><div class="cond-num">4</div><div>WS ไม่สามารถเคลม sell-through <strong>เกินกว่า sell-in</strong> ในช่วงเวลานั้น</div></li>
+    </ul>
+  </div>
+
+  <!-- FORM -->
+  <div class="section-title" style="margin-top:24px">แบบฟอร์มลงทะเบียน</div>
+  <div class="form-box">
+
+    <div id="formContent">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ชื่อร้าน <span class="req">*</span></label>
+          <input type="text" id="shopName" placeholder="ชื่อร้านของคุณ">
+        </div>
+        <div class="form-group">
+          <label>รหัส AD <span class="req">*</span></label>
+          <input type="text" id="adCode" placeholder="รหัส AD">
+        </div>
+        <div class="form-group">
+          <label>ชื่อเจ้าของ / ผู้ติดต่อ <span class="req">*</span></label>
+          <input type="text" id="ownerName" placeholder="ชื่อ-นามสกุล">
+        </div>
+        <div class="form-group">
+          <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="08X-XXX-XXXX">
+        </div>
+        <div class="form-group full">
+          <label>ที่อยู่ร้าน</label>
+          <textarea id="address" placeholder="ที่อยู่ร้านค้า (สำหรับจัดส่งของรางวัล)"></textarea>
+        </div>
+        <div class="form-group">
+          <label>WS ที่ซื้อสินค้า <span class="req">*</span></label>
+          <input type="text" id="wsName" placeholder="ชื่อ WS หรือบริษัท">
+        </div>
+        <div class="form-group">
+          <label>จังหวัด <span class="req">*</span></label>
+          <select id="province">
+            <option value="">-- เลือกจังหวัด --</option>
+            <option>กรุงเทพมหานคร</option><option>กระบี่</option><option>กาญจนบุรี</option>
+            <option>กาฬสินธุ์</option><option>กำแพงเพชร</option><option>ขอนแก่น</option>
+            <option>จันทบุรี</option><option>ฉะเชิงเทรา</option><option>ชลบุรี</option>
+            <option>ชัยนาท</option><option>ชัยภูมิ</option><option>ชุมพร</option>
+            <option>เชียงราย</option><option>เชียงใหม่</option><option>ตรัง</option>
+            <option>ตราด</option><option>ตาก</option><option>นครนายก</option>
+            <option>นครปฐม</option><option>นครพนม</option><option>นครราชสีมา</option>
+            <option>นครศรีธรรมราช</option><option>นครสวรรค์</option><option>นนทบุรี</option>
+            <option>นราธิวาส</option><option>น่าน</option><option>บึงกาฬ</option>
+            <option>บุรีรัมย์</option><option>ปทุมธานี</option><option>ประจวบคีรีขันธ์</option>
+            <option>ปราจีนบุรี</option><option>ปัตตานี</option><option>พระนครศรีอยุธยา</option>
+            <option>พะเยา</option><option>พังงา</option><option>พัทลุง</option>
+            <option>พิจิตร</option><option>พิษณุโลก</option><option>เพชรบุรี</option>
+            <option>เพชรบูรณ์</option><option>แพร่</option><option>ภูเก็ต</option>
+            <option>มหาสารคาม</option><option>มุกดาหาร</option><option>แม่ฮ่องสอน</option>
+            <option>ยโสธร</option><option>ยะลา</option><option>ร้อยเอ็ด</option>
+            <option>ระนอง</option><option>ระยอง</option><option>ราชบุรี</option>
+            <option>ลพบุรี</option><option>ลำปาง</option><option>ลำพูน</option>
+            <option>เลย</option><option>ศรีสะเกษ</option><option>สกลนคร</option>
+            <option>สงขลา</option><option>สตูล</option><option>สมุทรปราการ</option>
+            <option>สมุทรสงคราม</option><option>สมุทรสาคร</option><option>สระแก้ว</option>
+            <option>สระบุรี</option><option>สิงห์บุรี</option><option>สุโขทัย</option>
+            <option>สุพรรณบุรี</option><option>สุราษฎร์ธานี</option><option>สุรินทร์</option>
+            <option>หนองคาย</option><option>หนองบัวลำภู</option><option>อ่างทอง</option>
+            <option>อำนาจเจริญ</option><option>อุดรธานี</option><option>อุตรดิตถ์</option>
+            <option>อุทัยธานี</option><option>อุบลราชธานี</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:8px">
+        <label>เลือก Pack ที่ต้องการลงทะเบียน <span class="req">*</span></label>
+      </div>
+      <div class="pack-selector">
+        <div>
+          <input type="radio" class="pack-option" name="pack" id="packSmall" value="small">
+          <label for="packSmall">
+            <strong>Pack เล็ก</strong>
+            CLT 1,200 เส้น / 6 เดือน<br>🎁 Samsung Galaxy S25 FE
+          </label>
+        </div>
+        <div>
+          <input type="radio" class="pack-option" name="pack" id="packBig" value="big">
+          <label for="packBig">
+            <strong>★ Pack ใหญ่</strong>
+            CLT 2,000 เส้น / 6 เดือน<br>🏍️ Honda Wave Special Ed.
+          </label>
+        </div>
+      </div>
+
+      <div class="error-msg" id="errorMsg">⚠️ เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง หรือติดต่อเจ้าหน้าที่</div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitForm()">✅ ลงทะเบียนเข้าร่วมโปรแกรม</button>
+      <p class="note-text">⚠️ กรุณาตรวจสอบข้อมูลให้ถูกต้องก่อนกด ลงทะเบียน<br>AD ที่ไม่ลงทะเบียนจะไม่มีสิทธิ์รับรางวัล แม้ยอดจะถึงเป้า</p>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-box" id="successBox">
+      <div class="success-icon">🎉</div>
+      <h2>ลงทะเบียนสำเร็จ!</h2>
+      <p>ขอบคุณที่เข้าร่วมโปรแกรมเพื่อความเติบโตร่วมกัน<br>เราได้รับข้อมูลของคุณและบันทึกลงระบบเรียบร้อยแล้ว</p>
+      <div class="success-detail" id="successDetail"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ==========================================
+  // ⚠️ แก้ตรงนี้ — ใส่ URL ของ Apps Script
+  // ==========================================
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwYvZ8TorEgUzIFp5fSTshhRaDtsIyE35uu2emNXh1cQMzUQyZ9-UQ9fBF1pZleCRKw8A/exec';
+  // ==========================================
+
+  async function submitForm() {
+    const shopName  = document.getElementById('shopName').value.trim();
+    const adCode    = document.getElementById('adCode').value.trim();
+    const ownerName = document.getElementById('ownerName').value.trim();
+    const phone     = document.getElementById('phone').value.trim();
+    const address   = document.getElementById('address').value.trim();
+    const wsName    = document.getElementById('wsName').value.trim();
+    const province  = document.getElementById('province').value;
+    const pack      = document.querySelector('input[name="pack"]:checked');
+
+    if (!shopName || !adCode || !ownerName || !phone || !wsName || !province || !pack) {
+      alert('กรุณากรอกข้อมูลให้ครบทุกช่องที่มีเครื่องหมาย *');
+      return;
+    }
+
+    // แสดง loading
+    document.getElementById('loadingOverlay').classList.add('show');
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('errorMsg').style.display = 'none';
+
+    const payload = { shopName, adCode, ownerName, phone, address, wsName, province, pack: pack.value };
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      // no-cors ไม่สามารถอ่าน response ได้ — ถือว่าสำเร็จถ้าไม่ error
+      showSuccess(payload, pack.value);
+
+    } catch (err) {
+      document.getElementById('loadingOverlay').classList.remove('show');
+      document.getElementById('submitBtn').disabled = false;
+      document.getElementById('errorMsg').style.display = 'block';
+    }
+  }
+
+  function showSuccess(data, packValue) {
+    document.getElementById('loadingOverlay').classList.remove('show');
+
+    const packLabel = packValue === 'big'
+      ? 'Pack ใหญ่ — Honda Wave Special Edition (48,800 บาท)'
+      : 'Pack เล็ก — Samsung Galaxy S25 FE 8GB/256GB (24,900 บาท)';
+
+    document.getElementById('successDetail').innerHTML = `
+      <strong>สรุปข้อมูลการลงทะเบียน</strong><br><br>
+      🏪 ร้าน: ${data.shopName} (${data.adCode})<br>
+      👤 ผู้ติดต่อ: ${data.ownerName}<br>
+      📞 โทร: ${data.phone}<br>
+      🏢 WS: ${data.wsName}<br>
+      📍 จังหวัด: ${data.province}<br>
+      🎁 Package: ${packLabel}
+    `;
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successBox').style.display = 'block';
+  }
+</script>
+</body>
+</html>
